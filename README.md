@@ -1,24 +1,20 @@
-# X11 keyboard layout (C) #
+# X11 keyboard layout indicator (C)
 
-## Why ##
+## Why
 
-Keyboard layout indicator for a Window Manager panel (e.g., `tint2`)
+Keyboard layout indicator for a Window Manager (openbox, fluxbox, i3), or a panel (e.g., [tint2](https://github.com/aashipov/vm-images/blob/main/kiwi-ng/debian12/xfs/desktop/src/root/home/admin/.config/tint2/tint2rc))
 
-## Requirements ##
+## Requirements
 
-`gcc` with `ld` or `clang` with `lld`, `cmake` with `make` or `meson` with `ninja`
+`gcc`, `ld`, `make`
 
-## Build script ##
-
-`release.sh` or `debug.sh`
-
-## Make ##
+## Make
 
 ```sh
-make install PREFIX=$HOME/.local
+make install PREFIX=${HOME}/.local
 ```
 
-## Prior art ##
+## Prior art
 
 [src](https://gist.github.com/fikovnik/ef428e82a26774280c4fdf8f96ce8eeb)
 

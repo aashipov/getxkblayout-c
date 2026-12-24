@@ -1,43 +1,45 @@
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-#include <errno.h>
-#include <error.h>
 #include <string.h>
 
-#include <X11/Xlib.h>
 #include <X11/XKBlib.h>
+#include <X11/Xlib.h>
 #include <X11/extensions/XKBrules.h>
 
-void fail(int errnum, const char *errmsg) {
-  error(0, errnum, "%s", errmsg);
+static void fail(const char *errmsg) {
+  fprintf(stderr, "getxkblayout: %s\n", errmsg);
   exit(EXIT_FAILURE);
 }
 
-int main(int argc, char **argv) {
-
+int main(void) {
   Display *dpy = XOpenDisplay(NULL);
   if (dpy == NULL) {
-    fail(ENXIO, "Cannot open display");
+    fail("Cannot open display");
   }
 
   XkbStateRec state;
-  XkbGetState(dpy, XkbUseCoreKbd, &state);
+  if (XkbGetState(dpy, XkbUseCoreKbd, &state) != Success) {
+    XCloseDisplay(dpy);
+    fail("Failed to get XKB state");
+  }
 
-  XkbRF_VarDefsRec vd;
-  XkbRF_GetNamesProp(dpy, NULL, &vd);
+  XkbRF_VarDefsRec vd = {0};
+  if (!XkbRF_GetNamesProp(dpy, NULL, &vd) || vd.layout == NULL) {
+    XCloseDisplay(dpy);
+    fail("Failed to get XKB layout names");
+  }
   XCloseDisplay(dpy);
 
   char *tok = strtok(vd.layout, ",");
-
-  for (int i = 0; i < state.group; i++) {
+  for (int i = 0; i < state.group && tok != NULL; i++) {
     tok = strtok(NULL, ",");
-    if (tok == NULL) {
-      fail(ENXIO, "Failed to get keyboard group");
-    }
+  }
+
+  if (tok == NULL) {
+    fail("Failed to match active keyboard group");
   }
 
   printf("%s\n", tok);
-
   return EXIT_SUCCESS;
 }

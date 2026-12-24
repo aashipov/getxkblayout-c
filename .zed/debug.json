@@ -2,11 +2,11 @@
   {
     "label": "Debug",
     "build": {
-      "command": "./debug.sh",
-      "cwd": "$ZED_WORKTREE_ROOT"
+      "command": "make PROFILE=Debug",
+      "cwd": "$ZED_WORKTREE_ROOT",
     },
-    "program": "$ZED_WORKTREE_ROOT/build/getxkblayout",
+    "program": "$ZED_WORKTREE_ROOT/build/Debug/getxkblayout",
     "request": "launch",
-    "adapter": "CodeLLDB"
-  }
+    "adapter": "CodeLLDB",
+  },
 ]
