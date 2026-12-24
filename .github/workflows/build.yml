@@ -16,6 +16,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check out repository code
+        uses: actions/checkout@v5
+        
       - name: build
         run: docker compose up
 
