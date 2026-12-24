@@ -17,7 +17,7 @@ BUILD_DIR:= build/$(PROFILE)
 ifeq ($(PROFILE),Debug)
     CFLAGS := -O0 -g3 -DDEBUG -Wall -Wextra -std=c11
 else
-    CFLAGS := -O3 -Wall -Wextra -DNDEBUG -std=c11
+    CFLAGS := -O3 -DNDEBUG -std=c11
 endif
 # ────────────────────────────────────────────────────────────────────
 

@@ -1,0 +1,16 @@
+services:
+  build:
+    build:
+      dockerfile: debian9.Dockerfile
+      context: .
+    volumes:
+      - ./:/work/
+    command: |
+      sh -c '
+        set -e
+        rm -rf /work/build/
+        cd /work
+        make
+        cd /work/build/Release
+        tar -c -h -I "gzip -9" -f getxkblayout.tar.gz getxkblayout
+      '
