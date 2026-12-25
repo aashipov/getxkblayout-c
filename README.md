@@ -14,6 +14,10 @@ Keyboard layout indicator for a Window Manager (openbox, fluxbox, i3), or a pane
 make install PREFIX=${HOME}/.local
 ```
 
+## Binaries
+
+`x86_64` `glibc` Linux (`Debian 9` / `Centos 7` or newer) see [Releases](https://github.com/aashipov/getxkblayout-c/releases)
+
 ## Prior art
 
 [src](https://gist.github.com/fikovnik/ef428e82a26774280c4fdf8f96ce8eeb)

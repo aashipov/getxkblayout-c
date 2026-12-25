@@ -9,8 +9,9 @@ services:
       sh -c '
         set -e
         rm -rf /work/build/
-        cd /work
+        cd /work/
         make
-        cd /work/build/Release
+        cd /work/build/Release/
         tar -c -h -I "gzip -9" -f getxkblayout.tar.gz getxkblayout
+        sha256sum getxkblayout.tar.gz > getxkblayout.tar.gz.sha256sum.txt
       '
