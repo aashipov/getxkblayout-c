@@ -1,0 +1,31 @@
+name: "getxkblayout"
+arch: "amd64"
+platform: "linux"
+version: "${VERSION}"
+release: "${RELEASE}"
+section: "x11"
+priority: "optional"
+maintainer: "Anatoly Shipov <anatoly.a.shipov@gmail.com>"
+description: "Print or monitor the active XKB keyboard layout."
+homepage: "https://github.com/aashipov/getxkblayout-c"
+license: "MIT"
+
+contents:
+  - src: ./build/Release/getxkblayout
+    dst: /usr/bin/getxkblayout
+    file_info:
+      mode: 0755
+
+overrides:
+  deb:
+    depends:
+      - libx11-6
+      - libxkbfile1
+  rpm:
+    depends:
+      - libX11
+      - libxkbfile
+  archlinux:
+    depends:
+      - libx11
+      - libxkbfile

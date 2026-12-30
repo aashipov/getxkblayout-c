@@ -57,3 +57,4 @@ dkms.conf
 build/
 nohup.out
 .cache/
+dist/
