@@ -1,12 +1,14 @@
-# X11 keyboard layout indicator (C)
+# X11 keyboard layout indicator (C flavor)
 
 ## Why
 
-Keyboard layout indicator for a Window Manager (openbox, fluxbox, i3), or a panel (e.g., [tint2](https://github.com/aashipov/vm-images/blob/main/kiwi-ng/debian12/xfs/desktop/src/root/home/admin/.config/tint2/tint2rc))
+Keyboard layout indicator for a Window Manager (openbox, fluxbox, i3, ...), or a panel (e.g., [tint2](https://github.com/aashipov/vm-images/blob/main/kiwi-ng/debian12/xfs/desktop/src/root/home/admin/.config/tint2/tint2rc))
 
 ## Requirements
 
 `gcc`, `ld`, `make`
+
+`nfpm` for packaging
 
 ## Make
 
